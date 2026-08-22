@@ -29,3 +29,13 @@ GO
 
 CREATE SCHEMA gold;
 GO
+
+
+-- SELECT
+   -- session_id,
+    --command,
+    -- status,
+    -- percent_complete,
+    -- estimated_completion_time / 1000 AS estimated_seconds_remaining
+-- FROM sys.dm_exec_requests
+-- WHERE command LIKE '%ROLLBACK%';

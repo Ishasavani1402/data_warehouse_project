@@ -3,6 +3,9 @@
 --     - Truncates the bronze tables before loading data.
 --     - Uses the `BULK INSERT` command to load data from csv Files to bronze tables.
 
+USE DataWarehouse;
+GO
+
 create or alter procedure bronze.load_bronze as
 begin
 	begin try 
