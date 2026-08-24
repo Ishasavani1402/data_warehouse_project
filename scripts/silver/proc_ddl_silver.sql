@@ -1,4 +1,3 @@
-
 -- -- in below query check data quality for bronze and resolve it and after that add that same 
 -- data into silver 
 
