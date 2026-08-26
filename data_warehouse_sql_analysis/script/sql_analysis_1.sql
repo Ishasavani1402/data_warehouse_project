@@ -40,3 +40,24 @@ from gold.dim_products as p inner join gold.fact_sales as s
 on s.prod_key = p.prd_key group by p.pro_name
 order by total_revenue ;
 
+-- Find the top 10 customers who have generated the highest revenue
+select top 10 c.customer_key,
+c.first_name,
+c.last_name,
+SUM(f.sales_amount) AS total_revenue
+FROM gold.fact_sales f
+left join gold.dim_customers c
+on c.customer_key = f.customer_key
+group by 
+    c.customer_key,
+    c.first_name,
+    c.last_name
+ORDER BY total_revenue DESC;
+
+-- analyize sales performance over time
+select year(order_date) as order_year , 
+sum(sales_amount) as total_sales
+from gold.fact_sales where year(order_date)is not null group by year(order_date)
+order by 1
+
+
